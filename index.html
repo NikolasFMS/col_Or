@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор цвета фона</title>
+    <style>
+        /* CSS для центрирования элемента выбора цвета и установки начального фона */
+        body {
+            height: 100vh; /* Устанавливаем высоту в 100% от высоты окна браузера */
+            display: flex; /* Включаем Flexbox */
+            justify-content: right; /* Центрируем по горизонтали */
+            align-items: bottom; /* Центрируем по вертикали */
+            min-height: 100vh; /* Устанавливаем минимальную высоту в 100% от высоты окна браузера */
+            margin: 0; /* Убираем стандартные отступы */
+            background-color: #bebebe; /* Начальный цвет фона (тёмно-синий) */
+            transition: background-color 0.5s; /* Плавный переход цвета для красоты */
+        }
+        #colorPicker {
+            background-color: rgba(81, 81, 81, 0.067); /* Слегка прозрачный фон для контраста */
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="color" id="colorPicker" value="#00008B">
+
+    <script>
+        // JavaScript для смены цвета фона при выборе нового цвета
+        const colorPicker = document.getElementById('colorPicker');
+        const body = document.body;
+
+        // Добавляем "слушателя" события: когда значение input[type="color"] меняется
+        colorPicker.addEventListener('input', (event) => {
+            // Устанавливаем цвет фона <body> равным выбранному значению
+            body.style.backgroundColor = event.target.value;
+        });
+    </script>
+
+</body>
+</html>
